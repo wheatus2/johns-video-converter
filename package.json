@@ -1,0 +1,20 @@
+{
+ "name": "johns-video-converter",
+ "version": "1.1.0",
+ "description": "John's Video Converter",
+ "main": "src/main.js",
+ "scripts": {
+  "start": "electron .",
+  "dist": "node build/patch-nsis.js && electron-builder --config electron-builder.config.js --win nsis --x64 --ia32"
+ },
+ "keywords": [],
+ "author": "Nexulabs",
+ "license": "GPL-3.0-or-later",
+ "devDependencies": {
+  "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+  "@fontsource-variable/hanken-grotesk": "^6.0.1",
+  "electron": "^45.8.2",
+  "electron-builder": "^26.18.0",
+  "playwright-core": "^1.66.1"
+ }
+}

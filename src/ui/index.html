@@ -1,0 +1,22 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
+<title>John's Video Converter</title><link rel="stylesheet" href="style.css"></head><body>
+<header><img src="icon.png" alt="" width="26" height="26"><h1>John's Video Converter</h1></header>
+<main>
+  <button id="empty" class="screen" type="button">
+    <span class="sheet"><i class="beam" aria-hidden="true"></i><b>Drop your videos here</b><span>or click to choose them from this computer</span></span>
+  </button>
+  <section id="work" hidden>
+    <div class="top"><h2 id="count"></h2><div><button id="clear" class="quiet" type="button">Clear finished</button><button id="more" class="quiet" type="button">Add more videos</button></div></div>
+    <ul id="list"></ul>
+  </section>
+</main>
+<footer>
+  <div class="field"><label id="fl">Convert to</label><button id="fmt" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fl fmtName"><span><b id="fmtName"></b><small id="fmtAbout"></small></span><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 9 7 4.5 11.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="menu" role="listbox" hidden></div></div>
+  <div class="field"><label id="ql">Size</label><div class="seg" role="radiogroup" aria-labelledby="ql"><button type="button" role="radio" id="full">Best quality</button><button type="button" role="radio" id="small">Smaller file</button></div></div>
+  <div class="field grow"><label id="sl">Save in</label><button id="where" type="button" aria-haspopup="menu"><span id="dir"></span><em>Change</em></button><div id="whereMenu" role="menu" hidden><button type="button" role="menuitem" id="wBeside"><b>Next to the original video</b></button><button type="button" role="menuitem" id="wPick"><b>Choose a folder</b></button></div></div>
+  <button id="go" type="button" disabled>Convert</button>
+</footer>
+<div id="drop" hidden><b>Let go to add your videos</b></div>
+<div id="live" aria-live="polite" class="sr"></div>
+<script src="app.js"></script></body></html>

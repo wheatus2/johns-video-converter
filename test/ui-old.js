@@ -1,0 +1,17 @@
+const { _electron } = require('playwright-core'); const fs=require('fs'); const {execFileSync}=require('child_process');
+(async()=>{ fs.rmSync('/tmp/ui',{recursive:true,force:true}); fs.mkdirSync('/tmp/ui/v',{recursive:true}); fs.mkdirSync('/tmp/ui/home',{recursive:true});
+ const mk=(n,src,d,...c)=>execFileSync('ffmpeg',['-v','error','-f','lavfi','-i',src,'-f','lavfi','-i','sine','-t',d,...c,'/tmp/ui/v/'+n]);
+ mk('Holiday in Whitby.mkv','gradients=s=1280x720:c0=0x1f6f8b:c1=0xf2b36b:c2=0x7c2f4a:n=3:speed=0.05','20','-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p','-c:a','aac');
+ mk('Wedding camcorder tape 3.avi','gradients=s=1920x1080:c0=0x2d5a27:c1=0xf7e7a9:c2=0x3d6bb3:n=3:speed=0.08','60','-c:v','mpeg4','-q:v','4','-c:a','libmp3lame');
+ mk('Grandkids.mov','mandelbrot=s=1280x720','6','-c:v','mjpeg','-c:a','pcm_s16le'); fs.writeFileSync('/tmp/ui/v/Broken clip.mp4','x');
+ const a=await _electron.launch({executablePath:'/home/claude/dl/e22l/electron',args:['--no-sandbox','.'],env:{...process.env,HOME:'/tmp/ui/home',XDG_CONFIG_HOME:'/tmp/ui/home/c'}});
+ const w=await a.firstWindow(); w.on('console',m=>console.log('console',m.text())); w.on('pageerror',e=>console.log('PAGEERR',e.message));
+ await w.waitForTimeout(1500); await w.screenshot({path:'/tmp/ui/1.png'});
+ await w.click('#fmt'); await w.waitForTimeout(200); await w.screenshot({path:'/tmp/ui/2.png'}); await w.keyboard.press('Escape');
+ await w.evaluate(()=>add(['/tmp/ui/v'])); await w.waitForTimeout(3500); await w.screenshot({path:'/tmp/ui/3.png'});
+ await w.click('#go'); await w.waitForFunction(()=>[...items.values()].some(i=>i.state==='run'&&i.pct>.35&&i.info.duration>30),null,{timeout:90000}); await w.screenshot({path:'/tmp/ui/4.png'});
+ await w.click('#go'); await w.waitForTimeout(700); console.log('after stop',await w.evaluate(()=>[...items.values()].map(i=>i.nameEl.textContent+':'+i.state)));
+ await w.click('#go'); await w.waitForFunction(()=>!running,null,{timeout:180000}); await w.waitForTimeout(500); await w.screenshot({path:'/tmp/ui/5.png'});
+ await w.click('#fmt'); await w.click('[data-id=gif]'); await w.waitForTimeout(300); await w.screenshot({path:'/tmp/ui/6.png'}); await w.evaluate(()=>{for(const i of [...items.values()]) if(!/Grand/.test(i.file)) i.x.click()}); await w.click('#go'); await w.waitForTimeout(300); await w.waitForFunction(()=>!running,null,{timeout:60000});
+ console.log(await w.evaluate(()=>[...items.values()].map(i=>[i.nameEl.textContent,i.state,i.metaEl.textContent,i.res&&i.res.mode])));
+ await a.close(); console.log(execFileSync('find',['/tmp/ui/home','-path','*Converted*']).toString()); })().catch(e=>{console.log(e);process.exit(1)});
